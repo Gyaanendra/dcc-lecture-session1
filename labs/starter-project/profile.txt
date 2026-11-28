@@ -1,0 +1,4 @@
+Name: Bennett Student
+Event: The Developer Protocol (DCC)
+Role: Student
+Status: Learning Git Manually

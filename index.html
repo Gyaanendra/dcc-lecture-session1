@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Developer Protocol — Git & GitHub Basics | DCC × Bennett University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Top-right GitHub corner ribbon -->
+  <a href="https://github.com/Gyaanendra/dcc-lecture-session1" target="_blank" rel="noopener" class="corner-ribbon" title="Open GitHub Repository" aria-label="Open GitHub Repository">
+    <svg width="70" height="70" viewBox="0 0 250 250" aria-hidden="true">
+      <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+      <path
+        d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
+        fill="currentColor"></path>
+      <path
+        d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
+        fill="currentColor"></path>
+    </svg>
+  </a>
+
+  <!-- Header HUD with Official DCC Logo -->
+  <header class="hud-top">
+    <div class="brand-pill">
+      <img src="assets/dcc-logo.png" alt="DCC Logo" class="hud-dcc-logo" />
+      <span class="sep">·</span>
+      <span>Bennett University</span>
+      <span class="sep">·</span>
+      <span class="muted">The Developer Protocol</span>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-notes" class="hud-btn" title="Toggle Speaker Notes (N)">Notes (N)</button>
+      <button id="btn-overview" class="hud-btn" title="Slide Overview (O)">Grid (O)</button>
+      <span id="slide-counter" class="slide-counter">1 / 14</span>
+    </div>
+  </header>
+
+  <main id="stage" class="stage" aria-live="polite">
+    <!-- Slide 1: Title + DCC Logo + Instructors + QR -->
+    <section class="slide active" data-title="The Developer Protocol"
+      data-notes="Welcome everyone to PCC-121! Scan our QR codes to connect with us. Today is hands-on: Git & GitHub from scratch without AI crutches.">
+      <div class="center-stack">
+        <div class="hero-logos">
+          <img src="assets/dcc-logo.png" alt="Dean Career Cloud (DCC)" class="hero-dcc-logo" />
+          <div class="git-logo-wordmark" aria-hidden="true">
+            <svg width="150" height="62" viewBox="0 0 210 86">
+              <path d="M58 24 A26 26 0 1 0 64 56 L64 46 L48 46" fill="none" stroke="#8b949e" stroke-width="6"
+                stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="58" cy="24" r="5" fill="#8b949e" />
+              <circle cx="64" cy="46" r="5" fill="#8b949e" />
+              <line x1="94" y1="34" x2="94" y2="72" stroke="#008fb5" stroke-width="6" stroke-linecap="round" />
+              <circle cx="94" cy="18" r="6" fill="none" stroke="#008fb5" stroke-width="5" />
+              <line x1="124" y1="14" x2="124" y2="72" stroke="#f1c40f" stroke-width="6" stroke-linecap="round" />
+              <line x1="108" y1="36" x2="142" y2="36" stroke="#f1c40f" stroke-width="6" stroke-linecap="round" />
+              <circle cx="124" cy="36" r="5" fill="#f1c40f" />
+            </svg>
+            <span class="speech-tag">&amp; GitHub</span>
+          </div>
+        </div>
+
+        <h1 class="hand-title">The Developer Protocol</h1>
+        <p class="subtitle">Git &amp; GitHub Basics · Windows &amp; Mac Setup · Manual Mastery (No AI Crutches)</p>
+
+        <div class="speakers-row">
+          <div class="speaker-card">
+            <img src="assets/gyanendra.jpg" alt="Gyanendra Prakash" class="speaker-avatar" />
+            <div class="speaker-info">
+              <h3>Gyanendra Prakash</h3>
+              <p>AI Engineer Intern - Hypotenuse<br />Tech Head - DCC</p>
+              <p><a href="https://gyanendra.vihar.in/" target="_blank" rel="noopener">gyanendra.vihar.in</a></p>
+            </div>
+            <img src="assets/qr-gyanendra.png" alt="Gyanendra Portfolio QR" class="speaker-qr" />
+          </div>
+
+          <div class="speaker-card">
+            <img src="assets/saurabh.jpg" alt="Saurabh Singh" class="speaker-avatar" />
+            <div class="speaker-info">
+              <h3>Saurabh Singh</h3>
+              <p>Software Engineer Intern - CIE<br />President - DCC</p>
+              <p>Scan QR for Portfolio &amp; Links</p>
+            </div>
+            <img src="assets/qr-saurabh.jpg" alt="Saurabh Portfolio QR" class="speaker-qr" />
+          </div>
+        </div>
+
+        <div class="meta-chips">
+          <span class="chip">📅 28.11.26 · 06:00 PM</span>
+          <span class="chip">📍 PCC-121 · Bennett University</span>
+          <span class="chip">💻 Bring Your Laptop</span>
+        </div>
+
+        <p class="nav-hint">Use <kbd>←</kbd> and <kbd>→</kbd> keys to navigate · <kbd>N</kbd> for speaker notes ·
+          <kbd>O</kbd> for grid
+        </p>
+      </div>
+    </section>
+
+    <!-- Slide 2: Real Fire Meme & Why Not Rely on AI -->
+    <section class="slide" data-title="Why Not Rely on AI?"
+      data-notes="Start with a laugh! AI can write code, but if you blindly run AI git commands, one force-push or leaked .env can ruin your day.">
+      <h2 class="hand-h2">Why Learn Git Manually in the AI Era?</h2>
+      <div class="split-meme">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="two-col">
+            <div class="card card-warn">
+              <span class="badge badge-red">Without Git Knowledge</span>
+              <h3>"AI will handle my Git..."</h3>
+              <ul class="clean-list">
+                <li>Blindly running <code>git push --force</code></li>
+                <li>Pushing <code>.env</code> + API keys to public repos 💀</li>
+                <li>Saving <code>project_FINAL_v2_OK.zip</code></li>
+                <li>Freezing at every <strong>merge conflict</strong></li>
+              </ul>
+            </div>
+            <div class="card card-good">
+              <span class="badge badge-green">With Manual Mastery</span>
+              <h3>You = Pilot, AI = Copilot</h3>
+              <ul class="clean-list">
+                <li><strong>Safety Net:</strong> Time-travel to any commit</li>
+                <li><strong>Clean Diffs:</strong> Review AI's edits first</li>
+                <li><strong>Team Ready:</strong> Branch, PR &amp; merge calmly</li>
+                <li><strong>Interview Proof:</strong> Know the internals</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top:0;">
+            <strong>Rule #1 Today:</strong> No AI assistants for Git commands during the labs. Type them yourself and
+            read what Git prints!
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:center;">
+          <img src="assets/meme-fire.jpg" alt="In case of fire: git commit, git push, leave building"
+            style="width:100%; max-height:360px; object-fit:contain; border-radius:14px; box-shadow:0 6px 20px rgba(15,23,42,0.08);" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Git vs GitHub + Stick Figure Meme -->
+    <section class="slide" data-title="Git vs GitHub"
+      data-notes="Keep this crystal clear: Git is local software on your laptop. GitHub is a website that hosts Git repos. You can use Git on an airplane with zero Wi-Fi!">
+      <h2 class="hand-h2">Git ≠ GitHub (Stop Mixing Them Up!)</h2>
+      <div class="split-meme">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="two-col">
+            <div class="card">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span class="badge badge-blue">100% Offline · Local</span>
+                <span style="font-size:1.5rem;">💻</span>
+              </div>
+              <h3>Git</h3>
+              <ul class="clean-list">
+                <li>Version control on your OS</li>
+                <li>Works <strong>completely offline</strong></li>
+                <li>Saves snapshots in <code>.git/</code></li>
+                <li><code>init</code>, <code>add</code>, <code>commit</code></li>
+              </ul>
+            </div>
+            <div class="card">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span class="badge badge-amber">Cloud Hub · Teams</span>
+                <span style="font-size:1.5rem;">☁️</span>
+              </div>
+              <h3>GitHub</h3>
+              <ul class="clean-list">
+                <li>Cloud hosting for Git repos</li>
+                <li>Adds <strong>PRs</strong>, Issues &amp; Actions</li>
+                <li>Your developer portfolio</li>
+                <li>Alt: GitLab, Bitbucket</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout" style="margin-top:0;">
+            <strong>Analogy:</strong> <strong>Git</strong> is your camera taking photos locally. <strong>GitHub</strong>
+            is Instagram/Google Photos where you share them with your team! 📸
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:center;">
+          <img src="assets/meme-git-vs-github.png" alt="Git and GitHub are NOT the same thing"
+            style="width:100%; max-height:360px; object-fit:contain; border-radius:14px; box-shadow:0 6px 20px rgba(15,23,42,0.08);" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Installation Guide (Windows & Mac) + Video -->
+    <section class="slide" data-title="Install Git: Windows & Mac"
+      data-notes="Walk everyone through installing Git right now! Switch between the Windows and macOS tabs depending on the room. Point out the video walkthrough on the right.">
+      <h2 class="hand-h2">Step 0: Install Git (Windows &amp; macOS)</h2>
+      <div class="os-tabs" role="tablist">
+        <button class="os-tab active" data-os="win" role="tab">🪟 Windows</button>
+        <button class="os-tab" data-os="mac" role="tab">🍎 macOS</button>
+      </div>
+
+      <!-- Windows Panel -->
+      <div id="os-win" class="os-panel active">
+        <div class="card">
+          <h3>Windows Installation Steps</h3>
+          <ol class="clean-list ordered">
+            <li><strong>Option A (Fastest — PowerShell):</strong>
+              <br /><code>winget install --id Git.Git -e --source winget</code>
+            </li>
+            <li><strong>Option B (Installer):</strong> Download from <a href="https://git-scm.com/download/win"
+                target="_blank" rel="noopener">git-scm.com/download/win</a></li>
+            <li><strong>Wizard Settings to Check:</strong>
+              <ul>
+                <li>Default editor: <strong>Visual Studio Code</strong> (not Vim!)</li>
+                <li>Default branch name: Override to <code>main</code></li>
+                <li>Keep recommended PATH &amp; OpenSSL options</li>
+              </ul>
+            </li>
+            <li>Open <strong>Git Bash</strong> and verify: <code>git --version</code></li>
+          </ol>
+        </div>
+
+        <div class="card"
+          style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:12px;">
+          <span class="badge badge-blue">Scan or Click to Download</span>
+          <img src="assets/qr-git-win.png" alt="Git for Windows Download QR"
+            style="width:190px; height:190px; border-radius:12px; border:1px solid var(--border); background:#fff; padding:8px;" />
+          <div>
+            <h3 style="margin:0 0 4px;">Git for Windows</h3>
+            <a href="https://git-scm.com/download/win" target="_blank" rel="noopener"
+              style="font-family:var(--font-mono); font-size:0.9rem;">git-scm.com/download/win ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- macOS Panel -->
+      <div id="os-mac" class="os-panel">
+        <div class="card">
+          <h3>macOS Installation Steps</h3>
+          <ol class="clean-list ordered">
+            <li>Open <strong>Terminal</strong> (<kbd>Cmd</kbd> + <kbd>Space</kbd> → type <code>Terminal</code>)</li>
+            <li><strong>Option A (Built-in Apple Tools):</strong>
+              <br /><code>xcode-select --install</code> (click Install in popup)
+            </li>
+            <li><strong>Option B (Homebrew — Recommended):</strong>
+              <br /><code>brew install git</code> (requires <a href="https://brew.sh" target="_blank"
+                rel="noopener">brew.sh</a>)
+            </li>
+            <li>Verify installation: <code>git --version</code></li>
+          </ol>
+        </div>
+
+        <div class="card"
+          style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:12px;">
+          <span class="badge badge-amber">Scan or Click to Download</span>
+          <img src="assets/qr-git-mac.png" alt="Git for macOS Download QR"
+            style="width:190px; height:190px; border-radius:12px; border:1px solid var(--border); background:#fff; padding:8px;" />
+          <div>
+            <h3 style="margin:0 0 4px;">Git for macOS</h3>
+            <a href="https://git-scm.com/download/mac" target="_blank" rel="noopener"
+              style="font-family:var(--font-mono); font-size:0.9rem;">git-scm.com/download/mac ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 18px; border-left:5px solid var(--accent-blue);">
+        <div>
+          <span class="badge badge-blue" style="margin-bottom:2px;">Campus Wi-Fi Fix</span>
+          <h3 style="margin:2px 0;">Install Cloudflare 1.1.1.1 (WARP) if GitHub/DNS is slow</h3>
+          <p class="mini-note" style="margin:0;">Scan QR or visit <a href="https://one.one.one.one/" target="_blank" rel="noopener" style="font-family:var(--font-mono);">https://one.one.one.one/ ↗</a></p>
+        </div>
+        <img src="assets/qr-warp.png" alt="1.1.1.1 WARP QR" style="width:76px; height:76px; border-radius:8px; border:1px solid var(--border); background:#fff; padding:4px; flex-shrink:0;" />
+      </div>
+    </section>
+
+    <!-- Slide 5: Interactive 4 Zones -->
+    <section class="slide" data-title="How Git Thinks (Interactive)"
+      data-notes="Click the 4 buttons in order to show how app.js travels from Working Tree -> Staging -> Local Repo -> GitHub!">
+      <h2 class="hand-h2">How Git Thinks: Click to Move a File!</h2>
+      <p class="lead">Click each command below to watch <code>app.js</code> move across Git's 4 zones.</p>
+
+      <div class="sim-controls">
+        <button class="btn-outline zone-btn active" data-zone="1">1. Edit File</button>
+        <button class="btn-outline zone-btn" data-zone="2">2. git add app.js</button>
+        <button class="btn-outline zone-btn" data-zone="3">3. git commit -m "feat: init"</button>
+        <button class="btn-primary zone-btn" data-zone="4">4. git push origin main</button>
+      </div>
+
+      <div class="pipeline">
+        <div class="zone zone-1 zone-active" id="z1">
+          <div>
+            <span class="zone-label">1. Working Tree</span>
+            <p>Your actual files on disk. Edit freely here.</p>
+          </div>
+          <div class="file-token">📄 app.js (modified)</div>
+        </div>
+        <div class="arrow"><span>git add</span>→</div>
+        <div class="zone zone-2" id="z2">
+          <div>
+            <span class="zone-label">2. Staging Area</span>
+            <p>Draft box of changes for your next snapshot.</p>
+          </div>
+          <div class="file-token">📦 app.js (staged)</div>
+        </div>
+        <div class="arrow"><span>git commit</span>→</div>
+        <div class="zone zone-3" id="z3">
+          <div>
+            <span class="zone-label">3. Local Repo (.git)</span>
+            <p>Permanent snapshot with a unique hash ID.</p>
+          </div>
+          <div class="file-token">🔒 c71f3a8: feat: init</div>
+        </div>
+        <div class="arrow"><span>git push</span>→</div>
+        <div class="zone zone-4" id="z4">
+          <div>
+            <span class="zone-label">4. Remote (GitHub)</span>
+            <p>Shared cloud copy (<code>origin</code>).</p>
+          </div>
+          <div class="file-token">☁️ github.com/you/repo</div>
+        </div>
+      </div>
+
+      <div id="zone-caption" class="callout">
+        <strong>Step 1:</strong> You edited <code>app.js</code> on your laptop. Git sees it as <em>modified</em>, but
+        hasn't saved a snapshot yet.
+      </div>
+    </section>
+
+    <!-- Slide 6: Manual Git Config -->
+    <section class="slide" data-title="Step 1: Local Git Config"
+      data-notes="Have everyone run these 4 commands in Git Bash / Terminal right now. Remind them to use the EXACT email they used on GitHub.">
+      <h2 class="hand-h2">Manual Setup Part 1: Configure Your Identity</h2>
+      <p class="lead">Do this once per laptop so every commit is linked to your real GitHub profile.</p>
+
+      <div class="two-col">
+        <div class="code-card">
+          <div class="code-header">
+            <span>Terminal / Git Bash</span>
+            <button class="copy-btn" data-copy="git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;
+git config --global init.defaultBranch main
+git config --list">Copy</button>
+          </div>
+          <pre><code><span class="cm"># 1. Set your name &amp; GitHub email</span>
+<span class="fn">git</span> config --global user.name <span class="str">"Your Name"</span>
+<span class="fn">git</span> config --global user.email <span class="str">"you@example.com"</span>
+
+<span class="cm"># 2. Set default branch to main</span>
+<span class="fn">git</span> config --global init.defaultBranch main
+
+<span class="cm"># 3. Verify</span>
+<span class="fn">git</span> config --list</code></pre>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-amber">Common Pitfall</span>
+          <h3>Why are my green squares missing on GitHub? 🟩</h3>
+          <p style="font-size:0.96rem; line-height:1.55;">
+            GitHub matches commits to your account using <code>user.email</code>. If you set a typo or a different email
+            locally, your commits still push — but they won't show up on your contribution graph!
+          </p>
+        </div>
+      </div>
+    </section>
+
+      <!-- Slide 7: Manual GitHub Setup (HTTPS for Windows / Campus Wi-Fi + SSH for Mac + HTTPS vs SSH) -->
+      <section class="slide" data-title="Step 2: HTTPS vs SSH Setup"
+        data-notes="Crucial for our campus Wi-Fi! Port 22 (SSH) is blocked on university Wi-Fi, so Windows students should use HTTPS + Git Credential Manager / PAT. Mac users can use SSH (via hotspot or port 443).">
+        <h2 class="hand-h2">Manual Setup Part 2: Connect GitHub (HTTPS vs SSH)</h2>
+        <p class="lead"><strong>University Wi-Fi blocks SSH (Port 22)!</strong> Pick the right method for your OS &amp;
+          network.</p>
+
+        <div class="two-col">
+            <div class="card" style="border-left:5px solid var(--accent-blue);">
+              <span class="badge badge-blue">🪟 Windows · Campus Wi-Fi Safe</span>
+              <h3>HTTPS Method (Port 443)</h3>
+              <ol class="clean-list ordered">
+                <li>Copy the <strong>HTTPS</strong> URL on GitHub:<br /><code>https://github.com/USER/repo.git</code>
+                </li>
+                <li>On your first <code>git push</code>, <strong>Git Credential Manager</strong> pops up</li>
+                <li>Click <strong>"Sign in with your browser"</strong> (or paste a <strong>PAT</strong> from
+                  <em>Settings → Developer settings → Tokens</em>)</li>
+                <li>Credentials are saved in Windows automatically!</li>
+              </ol>
+            </div>
+
+              <div class="card" style="border-left:5px solid var(--accent-amber);">
+                <span class="badge badge-amber">🍎 macOS · Key-Based</span>
+                <h3>SSH Method (Port 22 / 443)</h3>
+                <ol class="clean-list ordered">
+                  <li>Generate key: <code>ssh-keygen -t ed25519 -C "email"</code></li>
+                  <li>Copy public key: <code>cat ~/.ssh/id_ed25519.pub</code></li>
+                  <li>Paste in <strong>GitHub → Settings → SSH keys</strong></li>
+                  <li>Test: <code>ssh -T git@github.com</code></li>
+                </ol>
+                <p class="mini-note"><strong>Campus Wi-Fi tip:</strong> Port 22 blocked? Switch to mobile hotspot or use
+                  <code>ssh.github.com</code> on port 443.</p>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>HTTPS vs SSH:</strong> Both talk to the exact same GitHub repo. <strong>HTTPS</strong> works
+              through any firewall/campus Wi-Fi (auth via browser/PAT); <strong>SSH</strong> uses a cryptographic key
+              pair (passwordless once configured).
+            </div>
+      </section>
+
+      <!-- Slide 8: First Repo & Push -->
+      <section class="slide" data-title="Step 3: First Repo & Push"
+        data-notes="Walk through creating an empty repo on GitHub and linking it with git remote add origin (HTTPS for
+        Windows, SSH for Mac).">
+        <h2 class="hand-h2">Manual Setup Part 3: First Repo &amp; Push</h2>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-header">
+              <span>Local Folder → GitHub</span>
+              <button class="copy-btn" data-copy="mkdir my-first-project &amp;&amp; cd my-first-project
+git init
+echo &quot;# My First Project&quot; &gt; README.md
+git add README.md
+git commit -m &quot;docs: add initial README&quot;
+git remote add origin https://github.com/USERNAME/my-first-project.git
+git push -u origin main">Copy</button>
+            </div>
+            <pre><code><span class="fn">mkdir</span> my-first-project &amp;&amp; <span class="fn">cd</span> my-first-project
+<span class="fn">git</span> init
+<span class="fn">echo</span> <span class="str">"# My First Project"</span> &gt; README.md
+<span class="fn">git</span> add README.md
+<span class="fn">git</span> commit -m <span class="str">"docs: add initial README"</span>
+
+<span class="cm"># Windows / Campus Wi-Fi (HTTPS):</span>
+<span class="fn">git</span> remote add origin https://github.com/USER/my-first-project.git
+
+<span class="cm"># macOS (SSH):</span>
+<span class="cm"># git remote add origin git@github.com:USER/my-first-project.git</span>
+
+<span class="fn">git</span> push -u origin main</code></pre>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-red">Security Hygiene</span>
+            <h3>Before you ever run <code>git add .</code></h3>
+            <ul class="clean-list">
+              <li>Create a <code>.gitignore</code> file <strong>first</strong></li>
+              <li>Ignore <code>.env</code>, <code>*.key</code>, <code>node_modules/</code>, <code>__pycache__/</code>
+              </li>
+              <li>Run <code>git status</code> to double-check what's staged</li>
+              <li>Verify remote with <code>git remote -v</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 10: switch vs checkout vs branch (-b vs -c) -->
+      <section class="slide" data-title="switch vs checkout vs branch"
+        data-notes="Students ALWAYS ask why tutorials use 'checkout -b' while others use 'switch -c'. Explain that checkout did too many things (branches + files), so Git 2.23 split it into switch (branches) and restore (files).">
+        <h2 class="hand-h2"><code>switch</code> vs <code>checkout</code> vs <code>branch</code> (<code>-b</code> vs
+          <code>-c</code>)
+        </h2>
+        <p class="lead">Why do some tutorials use <code>-b</code> and others use <code>-c</code>? Here is the exact
+          difference.</p>
+
+        <div class="three-col">
+          <div class="card">
+            <span class="badge badge-blue">Create / List / Delete</span>
+            <h3><code>git branch</code></h3>
+            <ul class="clean-list">
+              <li><code>git branch feat</code> → Creates branch, <strong>stays</strong> on current</li>
+              <li><code>git branch -a</code> → List all branches</li>
+              <li><code>git branch -d feat</code> → Delete merged branch</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-amber">Legacy (All-in-One)</span>
+            <h3><code>git checkout</code></h3>
+            <ul class="clean-list">
+              <li><code>git checkout feat</code> → Switch to <code>feat</code></li>
+              <li><code>git checkout -b feat</code> → <strong>Create + Switch</strong></li>
+              <li><code>-b</code> stands for <strong>branch</strong></li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-left:5px solid var(--accent-green);">
+            <span class="badge badge-green">Modern (Git 2.23+)</span>
+            <h3><code>git switch</code></h3>
+            <ul class="clean-list">
+              <li><code>git switch feat</code> → Switch to <code>feat</code></li>
+              <li><code>git switch -c feat</code> → <strong>Create + Switch</strong></li>
+              <li><code>-c</code> stands for <strong>create</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>TL;DR:</strong> <code>git checkout -b &lt;name&gt;</code> and <code>git switch -c &lt;name&gt;</code>
+          do
+          the <strong>exact same thing</strong> (create + switch). Prefer <code>git switch -c</code> today!
+        </div>
+      </section>
+
+      <!-- Slide 11: First Branch, Commit, First PR & Merge Conflicts -->
+      <section class="slide" data-title="First Branch, PR & Conflicts"
+        data-notes="Walk them through creating their first branch, making a commit, pushing it, and opening their first Pull Request on GitHub — then explain merge conflicts calmly!">
+        <h2 class="hand-h2">Your First Branch, Commit &amp; Pull Request (+ Merge Conflicts)</h2>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-header">
+              <span>1. Create First Branch → Commit → First PR</span>
+              <button class="copy-btn" data-copy="git switch -c feat/my-first-branch
+echo &quot;My first branch&quot; &gt;&gt; README.md
+git add README.md
+git commit -m &quot;feat: update README on my first branch&quot;
+git push -u origin feat/my-first-branch">Copy</button>
+            </div>
+            <pre><code><span class="cm"># 1. Create &amp; switch to your first branch</span>
+<span class="fn">git</span> switch -c feat/my-first-branch
+
+<span class="cm"># 2. Make a change &amp; commit it</span>
+<span class="fn">echo</span> <span class="str">"My first branch"</span> &gt;&gt; README.md
+<span class="fn">git</span> add README.md
+<span class="fn">git</span> commit -m <span class="str">"feat: update README on my first branch"</span>
+
+<span class="cm"># 3. Push branch &amp; open PR on GitHub!</span>
+<span class="fn">git</span> push -u origin feat/my-first-branch</code></pre>
+            <div class="conflict-steps">
+              <strong>On GitHub:</strong> Click <strong>"Compare &amp; pull request"</strong> → Add title &amp; description → <strong>Create pull request</strong>! 🎉
+            </div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header"><span>2. Merge Conflicts (Don't Panic!)</span></div>
+            <pre><code><span class="cm">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (your current branch)</span>
+&lt;title&gt;DCC Portal v1&lt;/title&gt;
+<span class="cm">=======</span>
+&lt;title&gt;The Developer Protocol&lt;/title&gt;
+<span class="cm">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/title-update</span></code></pre>
+            <div class="conflict-steps">
+              <p style="margin-bottom:4px;"><strong>Fix manually in 3 steps:</strong></p>
+              <ol class="clean-list ordered">
+                <li>Keep the code you want</li>
+                <li>Delete <code>&lt;&lt;&lt;</code>, <code>===</code>, <code>&gt;&gt;&gt;</code></li>
+                <li><code>git add &lt;file&gt; &amp;&amp; git commit</code></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 12: Reverting & Undoing Changes + Interactive Quiz -->
+      <section class="slide" data-title="Reverting & Undoing Changes"
+        data-notes="Right after raising a PR, teach them how to revert a pushed commit! Answer to the quiz is C: git revert.">
+        <h2 class="hand-h2">How to Revert Changes (&amp; Undo Safely)</h2>
+        <div class="three-col">
+          <div class="card">
+            <span class="badge badge-blue">Uncommitted</span>
+            <h3><code>git restore</code></h3>
+            <p style="font-size:0.9rem;">Discard messy local edits before committing:<br/><code>git restore app.js</code></p>
+          </div>
+          <div class="card">
+            <span class="badge badge-amber">Local Only (Not Pushed)</span>
+            <h3><code>git reset</code></h3>
+            <p style="font-size:0.9rem;">Uncommit locally &amp; keep changes staged:<br/><code>git reset --soft HEAD~1</code></p>
+          </div>
+          <div class="card" style="border-left:5px solid var(--accent-green);">
+            <span class="badge badge-green">Already Pushed / PR Merged</span>
+            <h3><code>git revert</code></h3>
+            <p style="font-size:0.9rem;">Creates a <strong>new commit</strong> that undoes an old one:<br/><code>git revert &lt;hash&gt; &amp;&amp; git push</code></p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h3>🧠 Quick Quiz: Your PR was merged to <code>main</code> and broke prod. Which command is SAFE for your team?</h3>
+          <div class="quiz-options">
+            <button class="quiz-opt" data-correct="false">A)
+              <code>git reset --hard HEAD~1 &amp;&amp; git push --force</code></button>
+            <button class="quiz-opt" data-correct="false">B) Delete the GitHub repo and run away 🏃</button>
+            <button class="quiz-opt" data-correct="true">C)
+              <code>git revert &lt;commit-hash&gt; &amp;&amp; git push</code></button>
+            <button class="quiz-opt" data-correct="false">D) Ask ChatGPT to "fix my git please"</button>
+          </div>
+          <p id="quiz-feedback" class="mini-note" style="font-weight:600;"></p>
+        </div>
+      </section>
+
+      <!-- Slide 13: Hands-On Practice: Reset & Revert -->
+      <section class="slide" data-title="Practice: Reset & Revert"
+        data-notes="Have everyone run both exercises in their terminal! First git reset --soft locally, then git revert on a pushed commit and check git log --oneline.">
+        <h2 class="hand-h2">Practice Lab: Try <code>git reset</code> &amp; <code>git revert</code> Now!</h2>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-header">
+              <span>Exercise 1: Local Undo (<code>git reset --soft</code>)</span>
+              <button class="copy-btn" data-copy="echo &quot;test typo&quot; &gt;&gt; README.md
+git add README.md
+git commit -m &quot;wip: typo commit&quot;
+git reset --soft HEAD~1
+git status">Copy</button>
+            </div>
+            <pre><code><span class="cm"># 1. Make a dummy commit locally</span>
+<span class="fn">echo</span> <span class="str">"test typo"</span> &gt;&gt; README.md
+<span class="fn">git</span> add README.md
+<span class="fn">git</span> commit -m <span class="str">"wip: typo commit"</span>
+
+<span class="cm"># 2. Undo the commit, keep changes staged!</span>
+<span class="fn">git</span> reset --soft HEAD~1
+<span class="fn">git</span> status   <span class="cm"># README.md is still green (staged)</span></code></pre>
+            <div class="conflict-steps">
+              <strong>Use when:</strong> You haven't pushed yet! (<code>--hard</code> deletes changes; <code>--soft</code> keeps them).
+            </div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span>Exercise 2: Safe Team Undo (<code>git revert</code>)</span>
+              <button class="copy-btn" data-copy="echo &quot;oops bug&quot; &gt;&gt; README.md
+git add README.md
+git commit -m &quot;feat: accidental bug&quot;
+git push
+git revert HEAD --no-edit
+git log --oneline -n 3
+git push">Copy</button>
+            </div>
+            <pre><code><span class="cm"># 1. Commit &amp; push a "buggy" line</span>
+<span class="fn">echo</span> <span class="str">"oops bug"</span> &gt;&gt; README.md
+<span class="fn">git</span> add README.md &amp;&amp; <span class="fn">git</span> commit -m <span class="str">"feat: accidental bug"</span>
+<span class="fn">git</span> push
+
+<span class="cm"># 2. Safely undo with a NEW revert commit</span>
+<span class="fn">git</span> revert HEAD --no-edit
+<span class="fn">git</span> log --oneline -n 3
+<span class="fn">git</span> push</code></pre>
+            <div class="conflict-steps">
+              <strong>Use when:</strong> Already pushed to GitHub! History stays clean &amp; safe for teammates.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 14: Your Turn! Live Repo PR Challenge + Labs -->
+      <section class="slide" data-title="Your Turn: Live PR Challenge"
+        data-notes="Have every student clone this repo, create a branch with their name, add a folder + feedback file about the session & DCC, commit, push, and raise a Pull Request!">
+        <h2 class="hand-h2">Your Turn! Raise Your First PR to This Repo 🚀</h2>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-header">
+              <span>Live Challenge Steps (No AI!)</span>
+              <button class="copy-btn" data-copy="git clone https://github.com/Gyaanendra/dcc-lecture-session1.git
+cd dcc-lecture-session1
+git switch -c feat/your-name
+mkdir -p submissions/your-name
+echo &quot;Loved the session! DCC is awesome because...&quot; &gt; submissions/your-name/feedback.md
+git add .
+git commit -m &quot;docs: add feedback from your-name&quot;
+git push -u origin feat/your-name">Copy</button>
+            </div>
+            <pre><code><span class="cm"># 1. Fork &amp; Clone this repository</span>
+<span class="fn">git</span> clone https://github.com/Gyaanendra/dcc-lecture-session1.git
+<span class="fn">cd</span> dcc-lecture-session1
+
+<span class="cm"># 2. Create a branch with YOUR name</span>
+<span class="fn">git</span> switch -c feat/your-name
+
+<span class="cm"># 3. Create your folder &amp; feedback file</span>
+<span class="fn">mkdir</span> -p submissions/your-name
+<span class="fn">echo</span> <span class="str">"Session &amp; DCC feedback..."</span> &gt; submissions/your-name/feedback.md
+
+<span class="cm"># 4. Commit, push &amp; open a Pull Request!</span>
+<span class="fn">git</span> add . &amp;&amp; <span class="fn">git</span> commit -m <span class="str">"docs: add feedback from your-name"</span>
+<span class="fn">git</span> push -u origin feat/your-name</code></pre>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="badge badge-green">What to Write in feedback.md</span>
+              <h3>Share Your Thoughts!</h3>
+              <ul class="clean-list">
+                <li>How did you like today's session?</li>
+                <li>What do you think about <strong>DCC</strong>?</li>
+                <li>Open a <strong>Pull Request</strong> on GitHub when pushed!</li>
+              </ul>
+            </div>
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+              <strong style="font-size:0.86rem;">Extra Practice Labs:</strong>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+                <a class="hud-btn" style="text-decoration:none;" href="labs/lab-01-manual-setup-and-first-repo.md">Lab 01</a>
+                <a class="hud-btn" style="text-decoration:none;" href="labs/lab-02-branching-and-undoing.md">Lab 02</a>
+                <a class="hud-btn" style="text-decoration:none;" href="labs/lab-03-merge-conflict-simulator.md">Lab 03</a>
+                <a class="hud-btn" style="text-decoration:none;" href="labs/lab-04-github-pr-and-documentation.md">Lab 04</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 15: Complete Git Cheat Sheet -->
+      <section class="slide" data-title="Git Cheat Sheet"
+        data-notes="A single-screen reference of all commands we learned today! Students can also open CHEATSHEET.md in the repo.">
+        <div
+          style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h2 class="hand-h2" style="margin:0;">Git Commands Cheat Sheet</h2>
+          <a href="CHEATSHEET.md" class="hud-btn" style="text-decoration:none;">Open CHEATSHEET.md ↗</a>
+        </div>
+        <div class="two-col">
+          <div class="code-card">
+            <div class="code-header"><span>Setup &amp; Daily Workflow</span></div>
+            <pre><code><span class="fn">git</span> config --global user.name <span class="str">"Name"</span>
+<span class="fn">git</span> config --global user.email <span class="str">"email"</span>
+<span class="fn">git</span> init / <span class="fn">git</span> clone &lt;url&gt;
+<span class="fn">git</span> status
+<span class="fn">git</span> add &lt;file&gt; / <span class="fn">git</span> add .
+<span class="fn">git</span> commit -m <span class="str">"feat: message"</span>
+<span class="fn">git</span> push -u origin main / <span class="fn">git</span> pull</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header"><span>Branching, Inspect &amp; Undo</span></div>
+            <pre><code><span class="fn">git</span> branch -a / <span class="fn">git</span> branch -d &lt;name&gt;
+<span class="fn">git</span> switch -c &lt;name&gt;  <span class="cm"># or checkout -b</span>
+<span class="fn">git</span> merge &lt;branch&gt;
+<span class="fn">git</span> log --oneline --graph --all
+<span class="fn">git</span> restore &lt;file&gt; / --staged &lt;file&gt;
+<span class="fn">git</span> reset --soft HEAD~1  <span class="cm"># local only</span>
+<span class="fn">git</span> revert &lt;hash&gt;        <span class="cm"># safe after push</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Revision: Interactive GitGraph -->
+      <section class="slide" data-title="Revision: Live Git Graph"
+        data-notes="Revision time! Step through all 8 steps to recap everything we learned today: init, commits, tags, branching, hotfix, and merging.">
+        <div class="graph-header">
+          <div>
+            <h2 class="hand-h2" style="margin-bottom:2px;">Revision: Visualizing Git History (Live Graph)</h2>
+            <p class="lead" style="margin-bottom:0;">Recap everything we did today — step through commits, tags,
+              branching, hotfixes, and merging.</p>
+          </div>
+          <div class="graph-controls">
+            <button id="graph-reset" class="btn-outline">Reset</button>
+            <button id="graph-prev" class="btn-outline">Prev Step</button>
+            <button id="graph-next" class="btn-primary">Next Step →</button>
+          </div>
+        </div>
+
+        <div class="graph-split">
+          <div class="graph-canvas-wrap">
+            <svg id="git-graph-svg" viewBox="0 0 560 440" class="git-graph-svg" role="img"
+              aria-label="Interactive Git commit graph"></svg>
+          </div>
+          <div>
+            <div class="code-card">
+              <div class="code-header"><span id="graph-step-label">Step 1 / 8</span></div>
+              <pre id="graph-command-log" class="graph-log"></pre>
+            </div>
+            <div id="graph-explanation" class="callout" style="margin-top:12px;">
+              Click <strong>Next Step</strong> to build the repository history.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 14: Connect & Q&A -->
+      <section class="slide" data-title="Connect & Q&A"
+        data-notes="Leave this slide up during Q&A and lab time so students can scan both QR codes!">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 class="hand-h2" style="margin-bottom:4px;">Thank You! Let's Build &amp; Connect 🚀</h2>
+            <p class="lead" style="margin-bottom:0;">Scan our QR codes for portfolios, resources, and future DCC
+              sessions.
+            </p>
+          </div>
+          <img src="assets/dcc-logo.png" alt="DCC Logo" class="hero-dcc-logo" />
+        </div>
+
+        <div class="qr-showcase">
+          <div class="qr-big-card">
+            <img src="assets/gyanendra.jpg" alt="Gyanendra Prakash" class="speaker-avatar" />
+            <div class="speaker-info">
+              <h3>Gyanendra Prakash</h3>
+              <p>AI Engineer Intern - Hypotenuse<br />Tech Head - DCC</p>
+              <p style="margin-top:6px;"><a href="https://gyanendra.vihar.in/" target="_blank"
+                  rel="noopener">https://gyanendra.vihar.in/</a></p>
+            </div>
+            <img src="assets/qr-gyanendra.png" alt="Gyanendra QR" class="qr-big-img" />
+          </div>
+
+          <div class="qr-big-card">
+            <img src="assets/saurabh.jpg" alt="Saurabh Singh" class="speaker-avatar" />
+            <div class="speaker-info">
+              <h3>Saurabh Singh</h3>
+              <p>Software Engineer Intern - CIE<br />President - DCC</p>
+              <p style="margin-top:6px;">Scan QR for Portfolio &amp; Links</p>
+            </div>
+            <img src="assets/qr-saurabh.jpg" alt="Saurabh QR" class="qr-big-img" />
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:18px; text-align:center;">
+          <strong>Dean Career Cloud (DCC) × School of Computer Science, Engineering &amp; Technology · Bennett
+            University</strong>
+        </div>
+      </section>
+  </main>
+
+  <!-- Speaker Notes Drawer -->
+  <aside id="notes-drawer" class="notes-drawer hidden" aria-label="Speaker Notes">
+    <div class="notes-header">
+      <strong>Speaker Notes</strong>
+      <button id="notes-close" class="hud-btn">Close</button>
+    </div>
+    <p id="notes-content"></p>
+  </aside>
+
+  <!-- Slide Overview Modal -->
+  <div id="overview-modal" class="overview-modal hidden" role="dialog" aria-label="Slide Overview">
+    <div class="overview-inner">
+      <div class="overview-header">
+        <h3>All Slides</h3>
+        <button id="overview-close" class="hud-btn">Close (Esc)</button>
+      </div>
+      <div id="overview-grid" class="overview-grid"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Pagination Dots -->
+  <footer class="hud-bottom">
+    <button id="btn-prev" class="nav-arrow" aria-label="Previous slide">←</button>
+    <div id="dots" class="dots" role="tablist" aria-label="Slide navigation"></div>
+    <button id="btn-next" class="nav-arrow" aria-label="Next slide">→</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
